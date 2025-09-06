@@ -1,0 +1,33 @@
+{% extends 'includes/base.html' %}
+
+{% block title%}
+   X
+{%endblock%}
+
+
+{% block content%}
+
+
+<a class="btn btn-primary"href="{% url 'X_create' %}">Tweet</a>
+
+<div class="container row gap-3">
+
+   {% for tweet in tweets %}
+        <div class="card" style="width: 18rem;">
+            {% if tweet.image %}
+                <img src="{{ tweet.image.url }}" class="card-img-top" alt="...">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ tweet.user.username }}</h5>
+                <p class="card-text">{{ tweet.text }}</p>
+                <a href="{% url 'X_edit' tweet.id %}" class="btn btn-primary">Edit</a>
+                <a href="{% url 'X_delete' tweet.id %}" class="btn btn-danger">Delete</a>
+            </div>
+        </div>
+    {% empty %}
+        <p>No tweets yet.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
